@@ -1,0 +1,180 @@
+import type { Supplier } from '../types'
+
+interface SupplierSeed {
+  name: string
+  category: Supplier['category']
+  contact: string
+  email: string
+  phone: string
+  paymentTerms: string
+  leadTime: number
+  onTime: number
+  partialRate: number
+  status: Supplier['status']
+}
+
+const seeds: SupplierSeed[] = [
+  {
+    name: 'PT Unilever Indonesia',
+    category: ['Personal Care', 'Home Care'],
+    contact: 'Lia Andini',
+    email: 'lia.andini@unilever.id',
+    phone: '+62 21 5299 1111',
+    paymentTerms: 'Net 30',
+    leadTime: 7,
+    onTime: 0.96,
+    partialRate: 0.04,
+    status: 'active',
+  },
+  {
+    name: 'PT Indofood CBP Sukses Makmur',
+    category: ['Food & Bev'],
+    contact: 'Rudi Hartanto',
+    email: 'rudi.hartanto@indofood.id',
+    phone: '+62 21 5795 8822',
+    paymentTerms: 'Net 30',
+    leadTime: 5,
+    onTime: 0.94,
+    partialRate: 0.08,
+    status: 'active',
+  },
+  {
+    name: 'PT Mayora Indah',
+    category: ['Food & Bev'],
+    contact: 'Sinta Wijaya',
+    email: 'sinta.w@mayora.co.id',
+    phone: '+62 21 5435 0011',
+    paymentTerms: 'Net 45',
+    leadTime: 10,
+    onTime: 0.89,
+    partialRate: 0.12,
+    status: 'active',
+  },
+  {
+    name: 'PT Wings Surya',
+    category: ['Home Care', 'Personal Care'],
+    contact: 'Bayu Setiawan',
+    email: 'bayu.s@wingscorp.id',
+    phone: '+62 31 7458 9090',
+    paymentTerms: 'Net 30',
+    leadTime: 8,
+    onTime: 0.92,
+    partialRate: 0.09,
+    status: 'active',
+  },
+  {
+    name: 'PT Coca-Cola Europacific Partners Indonesia',
+    category: ['Beverages'],
+    contact: 'Putri Maharani',
+    email: 'putri.m@ccep.id',
+    phone: '+62 21 8087 6500',
+    paymentTerms: 'Net 14',
+    leadTime: 3,
+    onTime: 0.98,
+    partialRate: 0.02,
+    status: 'active',
+  },
+  {
+    name: 'PT Sinar Sosro',
+    category: ['Beverages'],
+    contact: 'Agus Pranata',
+    email: 'agus.p@sosro.com',
+    phone: '+62 21 8841 2233',
+    paymentTerms: 'Net 30',
+    leadTime: 4,
+    onTime: 0.95,
+    partialRate: 0.05,
+    status: 'active',
+  },
+  {
+    name: 'PT Garudafood Putra Putri Jaya',
+    category: ['Food & Bev'],
+    contact: 'Dewi Lestari',
+    email: 'dewi.l@garudafood.id',
+    phone: '+62 21 5290 7700',
+    paymentTerms: 'Net 30',
+    leadTime: 7,
+    onTime: 0.91,
+    partialRate: 0.10,
+    status: 'active',
+  },
+  {
+    name: 'CV Sumber Makmur',
+    category: ['Food & Bev'],
+    contact: 'Pak Eko Suryanto',
+    email: 'eko@sumber-makmur.co.id',
+    phone: '+62 821 4567 8901',
+    paymentTerms: 'Net 14',
+    leadTime: 14,
+    onTime: 0.78,
+    partialRate: 0.22,
+    status: 'under_review',
+  },
+  {
+    name: 'CV Berkah Rasa',
+    category: ['Food & Bev'],
+    contact: 'Ibu Tini Suharti',
+    email: 'tini@berkahrasa.id',
+    phone: '+62 813 3344 5566',
+    paymentTerms: 'Net 7',
+    leadTime: 21,
+    onTime: 0.71,
+    partialRate: 0.28,
+    status: 'under_review',
+  },
+  {
+    name: 'PT Nutrifood Indonesia',
+    category: ['Food & Bev', 'Beverages'],
+    contact: 'Hendra Wibowo',
+    email: 'hendra.w@nutrifood.co.id',
+    phone: '+62 21 8090 5577',
+    paymentTerms: 'Net 30',
+    leadTime: 9,
+    onTime: 0.93,
+    partialRate: 0.07,
+    status: 'active',
+  },
+  {
+    name: 'PT Kalbe Nutritionals',
+    category: ['Personal Care', 'Food & Bev'],
+    contact: 'Rina Kusuma',
+    email: 'rina.k@kalbe.co.id',
+    phone: '+62 21 4288 1234',
+    paymentTerms: 'Net 45',
+    leadTime: 12,
+    onTime: 0.90,
+    partialRate: 0.11,
+    status: 'active',
+  },
+  {
+    name: 'PT Procter & Gamble Home Products Indonesia',
+    category: ['Personal Care', 'Home Care'],
+    contact: 'Linda Mayasari',
+    email: 'linda.m@pg.com',
+    phone: '+62 21 5296 0000',
+    paymentTerms: 'Net 60',
+    leadTime: 14,
+    onTime: 0.95,
+    partialRate: 0.06,
+    status: 'active',
+  },
+]
+
+export const suppliers: Supplier[] = seeds.map((s, i) => {
+  const code = `SUP-${String(i + 1).padStart(3, '0')}`
+  return {
+    id: `supplier-${String(i + 1).padStart(3, '0')}`,
+    code,
+    name: s.name,
+    category: s.category,
+    contact_person: s.contact,
+    email: s.email,
+    phone: s.phone,
+    contract_id: `CT-${String(i + 1).padStart(3, '0')}`,
+    payment_terms: s.paymentTerms,
+    lead_time_days: s.leadTime,
+    on_time_rate: s.onTime,
+    partial_fulfillment_rate: s.partialRate,
+    status: s.status,
+  }
+})
